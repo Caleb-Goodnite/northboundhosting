@@ -1,0 +1,14 @@
+{
+  "node_id": "nb-01",
+  "listen": "0.0.0.0:7946",
+  "advertise": "203.0.113.10:7946",
+  "seeds": ["203.0.113.11:7946"],
+  "data_dir": "/var/lib/nbmesh",
+  "tls": {
+    "ca": "/etc/nbmesh/ca.crt",
+    "cert": "/etc/nbmesh/node.crt",
+    "key": "/etc/nbmesh/node.key"
+  },
+  "local_api": { "listen": "127.0.0.1:7947", "token": null },
+  "meta": { "region": "us-east", "roles": ["game", "backup"] }
+}

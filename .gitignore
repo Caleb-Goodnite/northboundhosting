@@ -1,0 +1,10 @@
+# Private keys and certificates: never in git
+*.key
+*.srl
+ca/
+nodes/
+# Python
+__pycache__/
+*.pyc
+# Local tools
+.claude/settings.local.json

@@ -1,0 +1,33 @@
+[
+ {
+  "shape": "Narrative Workflow",
+  "theme": "dusk",
+  "axes": "dark/grotesk-sans/cool",
+  "hero": "Stage",
+  "nav": "floating pill",
+  "footer": "colophon block",
+  "imagery": "photographs 2 (library), product built",
+  "photos": [
+   "Vallee-brouillard.jpg",
+   "Blassenstein_Erlauftal_mit_Nebel_02_Panorama.JPG"
+  ],
+  "entry": "index.html",
+  "fingerprint": "narrative/stage/pill/colophon/dusk/buy",
+  "sections": [
+   "hero",
+   "rows",
+   "steps+pane",
+   "strip",
+   "showcase",
+   "switcher+table",
+   "form"
+  ],
+  "signature": "last nights backups in smoked glass over a valley of fog",
+  "waived": [
+   "47b"
+  ],
+  "prompt": "Northbound Hosting: game servers and compute, order a server, professional minimalism or surrealism",
+  "date": "2026-12-06",
+  "mode": "build"
+ }
+]

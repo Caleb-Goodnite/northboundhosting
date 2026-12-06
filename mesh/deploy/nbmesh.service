@@ -1,0 +1,23 @@
+[Unit]
+Description=Northbound Mesh node agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nbmesh
+Group=nbmesh
+WorkingDirectory=/opt/nbmesh
+ExecStart=/usr/bin/python3 -m nbmesh agent --config /etc/nbmesh/config.json
+Restart=always
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/nbmesh
+ReadOnlyPaths=/etc/nbmesh
+
+[Install]
+WantedBy=multi-user.target

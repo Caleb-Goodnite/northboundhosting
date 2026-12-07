@@ -209,3 +209,7 @@ html:not(.js) .plans__panel + .plans__panel { margin-top: var(--space-xl); }
   .console__out { padding: var(--space-md); }
   .order__form { padding: var(--space-lg); }
 }
+
+/* thanks.html: one glass panel, centered on the page background. */
+.thanks { min-height: 100svh; display: grid; align-items: center; padding-block: var(--space-3xl); }
+.thanks__panel { display: grid; gap: var(--space-lg); justify-items: start; max-width: 36rem; padding: var(--space-2xl); }

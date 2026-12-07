@@ -24,11 +24,11 @@ document.querySelectorAll('a[data-plan]').forEach((a) => {
   a.addEventListener('click', () => { planSelect.value = a.dataset.plan; });
 });
 
-// Order form. Checkout is not connected yet (Stripe or Polar, to be decided):
-// set data-endpoint to the checkout URL and it will POST there. Until then it
-// says plainly that nothing was charged.
+// Order form. Posts {plan, server_name} to data-endpoint (api/checkout.js),
+// which answers with a Stripe Checkout URL. Without an endpoint it says
+// plainly that nothing was charged.
 const form = document.querySelector('.order__form');
-form.addEventListener('submit', (e) => {
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const name = form.querySelector('#server-name');
   const help = form.querySelector('.order__help');
@@ -46,10 +46,27 @@ form.addEventListener('submit', (e) => {
     return;
   }
   const btn = form.querySelector('button[type="submit"]');
+  if (btn.getAttribute('aria-busy') === 'true') return;
   btn.setAttribute('aria-busy', 'true');
-  fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
-    .then((r) => r.ok ? r.json() : Promise.reject(r))
-    .then((data) => { if (data && data.url) location.assign(data.url); else throw new Error('no checkout url'); })
-    .catch(() => { help.textContent = 'Checkout did not open. Try again in a minute.'; })
-    .finally(() => btn.removeAttribute('aria-busy'));
+  help.textContent = 'Opening Stripe checkout…';
+  try {
+    const r = await fetch(form.dataset.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ plan: planSelect.value, server_name: name.value.trim() }),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && data.url) { location.assign(data.url); return; }
+    help.textContent = r.status === 503
+      ? 'Nothing was charged: ' + (data.error || 'checkout is not set up yet.')
+      : 'Checkout did not open. Nothing was charged; try again in a minute.';
+  } catch {
+    help.textContent = 'Checkout did not open. Nothing was charged; try again in a minute.';
+  }
+  btn.removeAttribute('aria-busy');
+});
+
+// Back from Stripe (or the back button): clear the busy state.
+window.addEventListener('pageshow', () => {
+  form.querySelector('button[type="submit"]').removeAttribute('aria-busy');
 });

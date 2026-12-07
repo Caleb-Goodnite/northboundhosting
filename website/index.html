@@ -99,7 +99,7 @@
           </div>
           <div class="facts__row">
             <dt>Billed monthly</dt>
-            <dd>Paid through <span class="fill" data-fill="payment provider">payment provider to be confirmed</span>.</dd>
+            <dd>Paid by card through Stripe, once a month.</dd>
           </div>
         </dl>
       </div>
@@ -245,9 +245,9 @@ nb-02          <span class="ok">alive</span>    203.0.113.11:7946         0.11  
       <div class="container grid12 order__inner">
         <div class="order__intro">
           <h2 id="order-title">Order your server</h2>
-          <p class="lead">Pick a plan, then pay on the next page.</p>
+          <p class="lead">Pick a plan, then pay on Stripe’s secure page.</p>
         </div>
-        <form class="order__form glass" data-endpoint="" novalidate>
+        <form class="order__form glass" data-endpoint="/api/checkout" novalidate>
           <label for="plan">Plan</label>
           <select id="plan" name="plan" required>
             <optgroup label="Game servers">

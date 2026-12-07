@@ -1,4 +1,4 @@
-// Creates the six Northbound plans in Stripe: one product and one monthly
+// Creates the seven Northbound plans in Stripe: one product and one monthly
 // price each, with the lookup key website/api/checkout.js asks for.
 // Safe to run again: a plan whose lookup key already exists is skipped.
 //
@@ -14,6 +14,7 @@ const PLANS = [
   { key: 'cloud',      name: 'Cloud',      cents: 1200, desc: 'Cloud VM, 4 GB RAM' },
   { key: 'cloud-plus', name: 'Cloud Plus', cents: 2400, desc: 'Cloud VM, 8 GB RAM' },
   { key: 'cloud-pro',  name: 'Cloud Pro',  cents: 4800, desc: 'Cloud VM, 16 GB RAM' },
+  { key: 'enterprise', name: 'Enterprise', cents: 12000, desc: 'Cloud VM, 64 GB RAM, 16 vCPU' },
 ];
 
 const key = process.env.STRIPE_SECRET_KEY || '';

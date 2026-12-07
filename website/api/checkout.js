@@ -7,7 +7,7 @@
 // Each plan is a recurring Stripe Price whose lookup key is the plan slug below.
 // The amount charged comes from Stripe, never from the browser.
 
-const PLANS = new Set(['game', 'game-plus', 'game-pro', 'cloud', 'cloud-plus', 'cloud-pro']);
+const PLANS = new Set(['game', 'game-plus', 'game-pro', 'cloud', 'cloud-plus', 'cloud-pro', 'enterprise']);
 const NAME = /^[A-Za-z0-9][A-Za-z0-9 _-]{1,39}$/;
 const STRIPE = 'https://api.stripe.com/v1';
 

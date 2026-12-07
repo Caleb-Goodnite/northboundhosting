@@ -42,6 +42,7 @@ http.createServer(async (req, res) => {
   fs.readFile(file, (err, data) => {
     if (err) { res.statusCode = 404; return res.end('not found'); }
     res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+    res.setHeader('Cache-Control', 'no-store'); // always show the latest edit
     res.end(req.method === 'HEAD' ? undefined : data);
   });
 }).listen(port, () => console.log(`Northbound dev server: http://localhost:${port}`));

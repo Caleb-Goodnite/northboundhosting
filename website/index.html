@@ -91,11 +91,11 @@
           </div>
           <div class="facts__row">
             <dt>Checked before it counts</dt>
-            <dd>Every copy is verified with SHA-256; a damaged one is discarded.</dd>
+            <dd>Every copy is checked with SHA-256, and damaged ones are discarded.</dd>
           </div>
           <div class="facts__row">
             <dt>Watched constantly</dt>
-            <dd>Our machines flag one that goes quiet within 15&nbsp;seconds.</dd>
+            <dd>A silent machine is flagged within 15&nbsp;seconds.</dd>
           </div>
           <div class="facts__row">
             <dt>Billed monthly</dt>
@@ -111,7 +111,7 @@
           <h2 id="journey-title">One backup, start to finish</h2>
           <ol class="journey__stages">
             <li class="stage"><h3>1.0 Saved</h3><p>At 3 a.m. each server is snapshotted.</p></li>
-            <li class="stage"><h3>2.0 Sent</h3><p>It goes to another machine over an encrypted link.</p></li>
+            <li class="stage"><h3>2.0 Sent</h3><p>It goes, encrypted, to another machine.</p></li>
             <li class="stage"><h3>3.0 Checked</h3><p>Fingerprints are compared before it is kept.</p></li>
             <li class="stage"><h3>4.0 Restored</h3><p>Any kept night comes back on request.</p></li>
           </ol>
@@ -139,7 +139,7 @@
       <div class="container">
         <div class="head-split">
           <h2 id="nights-title">Thirty nights, thirty copies</h2>
-          <p class="lead">One example month on an 8&nbsp;GB server, a bar per night.</p>
+          <p class="lead">An example month, one bar per night.</p>
         </div>
         <figure class="strip">
           <ol class="strip__bars" role="img" aria-label="Chart of nightly copy sizes over 30 example nights, rising from 2.2 to 2.6 GB; night 17 was retried once">
@@ -233,6 +233,7 @@ nb-02          <span class="ok">alive</span>    203.0.113.11:7946         0.11  
               <tr><th scope="row">Cloud</th><td class="num">4&nbsp;GB</td><td class="num">2 vCPU</td><td class="num">80&nbsp;GB</td><td class="num">7</td><td class="price num">$12<span class="c">.00</span></td><td class="r"><a class="row-link" href="#order" data-plan="cloud" aria-label="Order Cloud">Order</a></td></tr>
               <tr><th scope="row">Cloud Plus</th><td class="num">8&nbsp;GB</td><td class="num">4 vCPU</td><td class="num">160&nbsp;GB</td><td class="num">14</td><td class="price num">$24<span class="c">.00</span></td><td class="r"><a class="row-link" href="#order" data-plan="cloud-plus" aria-label="Order Cloud Plus">Order</a></td></tr>
               <tr><th scope="row">Cloud Pro</th><td class="num">16&nbsp;GB</td><td class="num">8 vCPU</td><td class="num">320&nbsp;GB</td><td class="num">30</td><td class="price num">$48<span class="c">.00</span></td><td class="r"><a class="row-link" href="#order" data-plan="cloud-pro" aria-label="Order Cloud Pro">Order</a></td></tr>
+              <tr><th scope="row">Enterprise</th><td class="num">64&nbsp;GB</td><td class="num">16 vCPU</td><td class="num">640&nbsp;GB</td><td class="num">30</td><td class="price num">$120<span class="c">.00</span></td><td class="r"><a class="row-link" href="#order" data-plan="enterprise" aria-label="Order Enterprise">Order</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -245,7 +246,7 @@ nb-02          <span class="ok">alive</span>    203.0.113.11:7946         0.11  
       <div class="container grid12 order__inner">
         <div class="order__intro">
           <h2 id="order-title">Order your server</h2>
-          <p class="lead">Pick a plan, then pay on Stripe’s secure page.</p>
+          <p class="lead">Pick a plan, then pay through Stripe.</p>
         </div>
         <form class="order__form glass" data-endpoint="/api/checkout" novalidate>
           <label for="plan">Plan</label>
@@ -259,6 +260,7 @@ nb-02          <span class="ok">alive</span>    203.0.113.11:7946         0.11  
               <option value="cloud">Cloud, $12/mo</option>
               <option value="cloud-plus">Cloud Plus, $24/mo</option>
               <option value="cloud-pro">Cloud Pro, $48/mo</option>
+              <option value="enterprise">Enterprise, $120/mo</option>
             </optgroup>
           </select>
           <label for="server-name">Server name</label>

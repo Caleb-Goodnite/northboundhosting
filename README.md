@@ -45,7 +45,7 @@ Set these in Vercel → Settings → Environment Variables, then redeploy:
 
 One-time setup:
 
-1. Create the six plans: `STRIPE_SECRET_KEY=sk_test_… node scripts/stripe-setup.mjs`
+1. Create the seven plans: `STRIPE_SECRET_KEY=sk_test_… node scripts/stripe-setup.mjs`
    (again with the live key and `--live` when going live).
 2. Stripe → Developers → Webhooks → add endpoint
    `https://www.northboundhosting.com/api/stripe-webhook`, event

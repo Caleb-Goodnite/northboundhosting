@@ -18,7 +18,7 @@ const crypto = require('crypto');
 
 const PLAN_NAMES = {
   game: 'Game', 'game-plus': 'Game Plus', 'game-pro': 'Game Pro',
-  cloud: 'Cloud', 'cloud-plus': 'Cloud Plus', 'cloud-pro': 'Cloud Pro',
+  cloud: 'Cloud', 'cloud-plus': 'Cloud Plus', 'cloud-pro': 'Cloud Pro', enterprise: 'Enterprise',
 };
 const TOLERANCE_S = 300;
 

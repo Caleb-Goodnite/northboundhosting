@@ -10,10 +10,16 @@ Northbound Hosting: game servers and cloud VMs on our own hardware.
 ## Run the website locally
 
 ```bash
-python3 -m http.server 3000 --directory website
+node dev.mjs
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:3000. This serves `website/` and runs the
+`website/api/` functions the way Vercel does. To try checkout with Stripe's
+test mode, start it with a test key in the environment:
+
+```bash
+STRIPE_SECRET_KEY=sk_test_... SITE_URL=http://localhost:3000 node dev.mjs
+```
 
 ## Run the mesh tests
 

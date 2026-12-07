@@ -62,7 +62,7 @@ module.exports = async function handler(req, res) {
   if (!NAME.test(name)) return send(res, 400, { error: 'Bad server name.' });
 
   const key = process.env.STRIPE_SECRET_KEY;
-  if (!key) return send(res, 503, { error: 'Checkout is not set up yet.' });
+  if (!key) return send(res, 503, { error: 'checkout is not set up yet.' });
   const site = (process.env.SITE_URL || 'https://www.northboundhosting.com').replace(/\/+$/, '');
 
   try {
@@ -71,7 +71,7 @@ module.exports = async function handler(req, res) {
     const price = prices.data && prices.data[0];
     if (!price) {
       console.error('checkout: no active Stripe price with lookup key', plan);
-      return send(res, 503, { error: 'This plan is not on sale yet.' });
+      return send(res, 503, { error: 'this plan is not on sale yet.' });
     }
 
     const session = await stripe('/checkout/sessions', key, {
